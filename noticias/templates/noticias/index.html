@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roll&Post | Crónicas y Consejos de Rol</title>
+    <link rel="stylesheet" href="{% static 'noticias/css/estilos.css' %}">
+</head>
+<body>
+    <header>
+        <div class="logo">Roll<span>&</span>Post</div>
+        <nav>
+            <a href="{% url 'inicio' %}">Crónicas</a>
+            <a href="/admin/">Escribanía</a>
+            <a href="{% url 'ruta_secreta' %}" class="btn-dm">⚄ Pantalla del DM</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>El Códice de la Taberna</h1>
+            <p>Guías de dirección, reglas caseras y relatos de campaña desde el corazón de la mesa.</p>
+        </section>
+
+        <section class="grid-articulos">
+            {% for articulo in datos %}
+                <article class="articulo">
+                    <div class="articulo-meta">
+                        <span class="badge">Pergamino</span>
+                        <span>•</span>
+                        <span>{{ articulo.fecha_publicacion }}</span>
+                    </div>
+                    <h2>{{ articulo.titulo }}</h2>
+                    {{ articulo.cuerpo|linebreaks }}
+                </article>
+            {% empty %}
+                <div class="vacio">
+                    <h3>El grimorio está en blanco</h3>
+                    <p>Acude a la Escribanía (Admin) para redactar la primera entrada de tu campaña.</p>
+                </div>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>
